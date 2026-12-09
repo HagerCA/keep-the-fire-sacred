@@ -257,6 +257,12 @@
   .sess-grid{display:grid;grid-template-columns:1fr 1fr;gap:30px;margin-top:22px;align-items:start}
   .sess-stage{background:radial-gradient(circle at 50% 45%,#2E1838,#150A19 80%);border:1px solid var(--line);border-radius:20px;padding:12px}
   .sess-stage svg{width:100%;height:auto;max-height:68vh;display:block}
+  .sess-stage{position:relative}
+  .breath{position:absolute;top:14px;left:14px;width:clamp(92px,24%,132px);text-align:center;pointer-events:none;display:none;background:rgba(21,10,25,.55);border:1px solid var(--line);border-radius:14px;padding:8px 6px 9px}
+  .breath.on{display:block}
+  .sess-stage .breath svg{width:100%;max-height:none}
+  .breath .bw{font:600 13px/1.2 var(--display);letter-spacing:.12em;text-transform:uppercase;margin-top:2px}
+  .breath .bs{font:500 11px/1.25 var(--display);letter-spacing:.04em;color:var(--dim);margin-top:3px}
   .sess-step{font:600 12px/1 var(--display);letter-spacing:.2em;text-transform:uppercase;color:var(--dim)}
   .sess-title{font-size:36px;margin:10px 0 14px}
   .sess-how{margin:0;padding-left:20px}
@@ -979,8 +985,8 @@ function openUrge(){$('urge').classList.add('on');const t0=performance.now();
     $('uStep').textContent='Held';$('uSay').textContent='Ninety seconds. The fire is still yours.';$('uProg').style.width='100%';})(t0);}
 function closeUrge(){cancelAnimationFrame(uRaf);$('urge').classList.remove('on');}
 /* ---------- the guided morning set ---------- */
-const SMILE_HOW=['Sit at the front edge of the seat, feet flat, hands resting on the thighs. Tongue rests on the roof of the mouth.','Bring to mind a face or a place that makes you smile for real, the sea at first light or someone you love laughing.','Let that smile into the eyes until they soften. Then follow the light as it flows down.'];
-const COLLECT_HOW=['Both palms over the navel, right hand over left.','With the mind, spiral outward clockwise 36 times, no wider than the heart above and the pubic bone below.','Then spiral back inward the other way 24 times.','Rest the energy in the center, about an inch and a half behind the navel. Smile into it.'];
+const SMILE_HOW=['Sit at the front edge of the seat, feet flat, hands resting on the thighs. Tongue rests on the roof of the mouth.','Bring to mind a face or a place that makes you smile for real, the sea at first light or someone you love laughing.','Let that smile into the eyes until they soften. Then follow the light as it flows down.','Slow, easy breaths through the nose. Breathe in as you smile into a place, breathe out as the smile flows down to the next. The guide in the corner keeps the pace.'];
+const COLLECT_HOW=['Both palms over the navel, right hand over left.','With the mind, spiral outward clockwise 36 times, no wider than the heart above and the pubic bone below.','Then spiral back inward the other way 24 times.','Rest the energy in the center, about an inch and a half behind the navel. Smile into it.','Breathe normally the whole time. The mind draws the spiral, not the breath.'];
 const ORBIT_HOW=['Tongue to the roof of the mouth, just behind the teeth. That closes the circuit.','Begin at the navel. Let the attention sink to the sexual center, then the perineum.','Inhale and rise up the spine: sacrum, Ming Men, T11, C7, Jade Pillow, crown.','Exhale and descend the front: mid-eyebrow, palate, throat, heart, solar plexus, navel.'];
 const DRAW_HOW=['Inhale and lock it all at once: pelvic floor and anus up, fists, toes, teeth, tongue pressed hard to the palate, eyes rolled up to the crown.','Pull the energy up the spine to the crown. Hold a moment and spiral it there.','Exhale and let every muscle go. Rest nine breaths.','Lead it down the front to the navel. Always.'];
 const LIB={
@@ -988,9 +994,9 @@ const LIB={
   smileFM:{title:'The Inner Smile',kind:'smile',o:{lines:['front','middle']},how:[...SMILE_HOW,'Front line first, down to the sexual organs. Then the middle line: gather saliva, swallow it, and follow it down to the belly.']},
   smileFull:{title:'The Inner Smile',kind:'smile',o:{lines:['front','middle','back']},how:[...SMILE_HOW,'All three lines: down the front, down the middle with the swallow, then down the spine vertebra by vertebra.']},
   floorNatural:{title:'The Floor That Breathes',kind:'floor',how:['One hand on the belly. Breathe in through the nose for 4, out for 6.','On the inhale the diaphragm drops and the pelvic floor softens and widens, like a hammock taking weight.','On the exhale the floor rises by itself. Do not lift it. Only notice that it moves.','If you cannot feel it yet, breathe a little lower each time. Watching it here is half the learning.']},
-  pelvic5:{title:'Pelvic Floor Basics',kind:'pelvic',o:{pulses:10,holds:5,hold:5,rel:10,rounds:3},how:['The muscle is the one that stops the flow of urine. Glutes, thighs and belly stay soft.','Quick pulses: lift and let go, one per second, ten of them.','Holds: lift and hold for 5 seconds, then release completely for 10. Five holds.','Three rounds. The release is half the exercise. Let it drop all the way every time.']},
-  pelvic10:{title:'Pelvic Floor Holds',kind:'pelvic',o:{pulses:0,holds:5,hold:10,rel:10,rounds:2},how:['Same muscle, glutes and belly soft.','Lift and hold for 10 seconds, then release completely for 10.','Five holds, two rounds.','If the pelvis aches afterward, go back to 5-second holds for a few days.']},
-  collect9:{title:'Collect at the Navel',kind:'breaths',o:{n:9,vow:true},how:['Both palms over the navel, right hand over left.','Nine slow breaths into the hands. With each exhale, let what you gathered settle an inch and a half behind the navel.','Then read the vow once, out loud or silently.']},
+  pelvic5:{title:'Pelvic Floor Basics',kind:'pelvic',o:{pulses:10,holds:5,hold:5,rel:10,rounds:3},how:['The muscle is the one that stops the flow of urine. Glutes, thighs and belly stay soft.','Quick pulses: lift and let go, one per second, ten of them. Breathe normally through them. Never hold the breath.','Holds: breathe out as you lift, and hold for 5 seconds. Breathe in as you release completely, then rest for the rest of the 10. Five holds.','The lift rides the out-breath because that is when the floor rises on its own, the movement you just felt in the floor that breathes.','Three rounds. The release is half the exercise. Let it drop all the way every time.']},
+  pelvic10:{title:'Pelvic Floor Holds',kind:'pelvic',o:{pulses:0,holds:5,hold:10,rel:10,rounds:2},how:['Same muscle, glutes and belly soft.','Breathe out as you lift, then keep breathing softly through the rest of the 10-second hold. Breathe in as you release completely for 10.','Five holds, two rounds.','If the pelvis aches afterward, go back to 5-second holds for a few days.']},
+  collect9:{title:'Collect at the Navel',kind:'breaths',o:{n:9,vow:true},how:['Both palms over the navel, right hand over left.','Nine slow breaths into the hands. As you breathe in, the light at the navel grows: gather into the hands. As you breathe out, it draws small: let what you gathered settle an inch and a half behind the navel.','Then read the vow once, out loud or silently.']},
   collect:{title:'Collect at the Navel',kind:'navel',how:COLLECT_HOW},
   cool36:{title:'Testicle Breathing · the Cool Draw',kind:'cool',how:['Sit at the front edge of the chair so the scrotum hangs free. Loose clothes. Tongue up.','Inhale gently and draw the testicles up toward the body, as if sipping cool air through them to the perineum, then to the sacrum.','Exhale and let them lower while the coolness rests at the sacrum.','Nine draws, rest, nine more. Build toward 36 by day 20. After each round, lead the coolness up the spine to the crown and down the front to the navel.']},
   cool18:{title:'Testicle Breathing · 18 Cool Draws',kind:'cool',how:['Front edge of the chair, scrotum free, tongue up.','Inhale and sip the coolness up to the perineum, then the sacrum. Exhale and soften, letting it rest at the sacrum.','Two rounds of nine. Between rounds, lead it up the spine and down to the navel.']},
@@ -1038,38 +1044,72 @@ function orbSvg(s,o){s.setAttribute('viewBox','0 0 300 300');const f=grad(s,o.co
   el('circle',{cx:150,cy:150,r:118,fill:'none',stroke:'#3D2447'},s);
   const halo=el('circle',{cx:150,cy:150,r:60,fill:f},s);const core=el('circle',{cx:150,cy:150,r:10,fill:'#fff3cf'},s);
   return {halo,core,roots:[...s.querySelectorAll('.root')]};}
+/* the breath guide: a small pair of lungs in the corner of the stage. Air flows down into them on the in-breath and up out of them on the out-breath. */
+function breathGuide(stage){const w=document.createElement('div');w.className='breath';stage.appendChild(w);
+  const s=el('svg',{viewBox:'0 -6 100 98','aria-hidden':'true'},w);
+  const word=document.createElement('div');word.className='bw';w.appendChild(word);
+  const sub=document.createElement('div');sub.className='bs';w.appendChild(sub);
+  el('path',{d:'M50,2 L50,36 M50,36 Q44,40 38,46 M50,36 Q56,40 62,46',fill:'none',stroke:'#6B4F78','stroke-width':3,'stroke-linecap':'round'},s);
+  const lungs=[[33,'M46,44 C46,40 40,38 34,42 C24,48 18,62 18,74 C18,84 26,88 34,86 C42,84 46,78 46,70 Z'],[67,'M54,44 C54,40 60,38 66,42 C76,48 82,62 82,74 C82,84 74,88 66,86 C58,84 54,78 54,70 Z']]
+    .map(([cx,d])=>{const g=el('g',{},s);return {g,cx,p:el('path',{d,'stroke-width':1.6},g)};});
+  const parts=[0,1,2,3].map(()=>el('circle',{r:2.6,fill:'#fff3cf',opacity:0},s));
+  return (mode,p)=>{w.classList.add('on');let dir,col,wd,sb,amp=1;
+    if(mode==='natural'){const c=p%10;dir=c<4?1:-1;p=c<4?c/4:(c-4)/6;amp=.5;col='#C9B79A';wd='Breathe normally';sb='your own easy pace';}
+    else{dir=mode==='in'?1:-1;col=dir>0?'#ECC98A':'#8FC1C0';wd=dir>0?'↓ Breathe in':'↑ Breathe out';sb=dir>0?'air down into the lungs':'air up and out';}
+    const e=ease(p),b=dir>0?e:1-e,sc=.8+.2*(1-amp)+.22*amp*b;
+    lungs.forEach(L=>{L.g.setAttribute('transform',`translate(${L.cx},66) scale(${sc.toFixed(3)}) translate(${-L.cx},-66)`);L.p.setAttribute('fill',col);L.p.setAttribute('fill-opacity',(.1+.45*b*amp).toFixed(3));L.p.setAttribute('stroke',col);});
+    parts.forEach((c,k)=>{let u=(p*1.5+k/4)%1;if(dir<0)u=1-u;let x=50,y;
+      if(u<.55)y=-4+u/.55*40;else{const v=(u-.55)/.45;x=50+(k%2?1:-1)*v*16;y=36+v*26;}
+      c.setAttribute('cx',x.toFixed(1));c.setAttribute('cy',y.toFixed(1));c.setAttribute('opacity',((mode==='natural'?.4:.95)*Math.sin(Math.PI*u)).toFixed(2));});
+    word.style.color=col;if(word.textContent!==wd)word.textContent=wd;if(sub.textContent!==sb)sub.textContent=sb;};}
+/* where each named point falls along a path, as a fraction of its length. A number is taken as the fraction itself. */
+function wpFracs(p,l,wp){const N=240,pts=[];for(let i=0;i<=N;i++){const q=p.getPointAtLength(l*i/N);pts.push([q.x,q.y]);}
+  let from=0;return wp.map(w=>{if(typeof w[0]==='number')return w[0];const [x,y]=PTS[w[0]];let bi=from,bd=1e9;
+    for(let i=from;i<=N;i++){const d=Math.hypot(pts[i][0]-x,pts[i][1]-y);if(d<bd){bd=d;bi=i;}}from=bi;return bi/N;});}
 const ANIM={
-  smile(svg,cue,o){const F=figure(svg,{dotColor:'#ffe1c9',glow:'#E7A2C1'});
-    const D={front:[crPath(['third','palate','throat','heart','solar','navel','sexual']),8,'Front line · eyes, face, throat, heart, organs, down to the sexual center'],
-      middle:['M184,90 C186,130 190,180 196,230 C198,250 202,256 206,262',6,'Middle line · swallow, and follow it down to the belly'],
-      back:[crPath(['jade','c7','t11','mingmen','sacrum']),7,'Back line · vertebra by vertebra down the spine']};
-    const L=o.lines.map(k=>{const p=el('path',{d:D[k][0],fill:'none'},F.svg);return [p,p.getTotalLength(),D[k][1],D[k][2]];});
-    const tot=L.reduce((s,l)=>s+l[2],0)+4;
-    return t=>{t%=tot;let a=0;for(const [p,l,d,txt] of L){if(t<a+d){const q=p.getPointAtLength(l*ease((t-a)/d));show(F,q.x,q.y);cue(txt);return;}a+=d;}
-      const [x,y]=PTS.navel;show(F,x,y,1-(t-a)/4);cue('Gather the smile at the navel, then begin again');};},
-  floor(svg,cue){const draw=floorRig(svg);return t=>{const c=t%10;
-    if(c<4){draw(ease(c/4),true,'natural');cue('Inhale 4 · the diaphragm drops, the floor softens and widens');}
-    else{draw(1-ease((c-4)/6),false,'natural');cue('Exhale 6 · the diaphragm rises, the floor lifts by itself');}};},
-  pelvic(svg,cue,o){const draw=floorRig(svg);const seg=[];
+  smile(svg,cue,o,br){const F=figure(svg,{dotColor:'#ffe1c9',glow:'#E7A2C1'});
+    const D={front:['Front line',crPath(['third','palate','throat','heart','solar','navel','sexual']),[['third','the eyes'],['palate','the face'],['throat','the throat'],['heart','the heart'],['solar','the organs: lungs, liver, kidneys'],['navel','the belly'],['sexual','the sexual organs']]],
+      middle:['Middle line','M184,90 C186,130 190,180 196,230 C198,250 202,256 206,262',[[0,'the mouth','gather saliva and smile into it'],[.45,'the chest'],[1,'the belly']]],
+      back:['Back line',crPath(['jade','c7','t11','mingmen','sacrum']),[['jade','the base of the skull'],['c7','the neck'],['t11','the middle of the back'],['mingmen','the kidneys'],['sacrum','the sacrum']]]};
+    const IN=4,OUT=6,seg=[];
+    o.lines.forEach(k=>{const [nm,d,wp]=D[k];const p=el('path',{d,fill:'none'},F.svg),l=p.getTotalLength(),fr=wpFracs(p,l,wp);
+      wp.forEach((w,i)=>{seg.push({d:IN,ph:'in',p,l,a:fr[i],b:fr[i],t:`${nm} · breathe in · ${w[2]||'smile into '+w[1]}`});
+        if(i<wp.length-1)seg.push({d:OUT,ph:'out',p,l,a:fr[i],b:fr[i+1],t:`${nm} · breathe out · ${k==='middle'&&i===0?'swallow, then follow it down to '+wp[i+1][1]:'let the smile flow down to '+wp[i+1][1]}`});
+        else seg.push({d:OUT,ph:'out',p,l,a:fr[i],b:fr[i],fade:1,t:`${nm} · breathe out · let it rest in ${w[1]}`});});});
+    seg.push({d:IN,ph:'in',nav:1,t:'Breathe in · gather the smile at the navel'});
+    seg.push({d:OUT,ph:'out',nav:1,fade:1,t:'Breathe out · store it there, then begin again'});
+    const tot=seg.reduce((s,x)=>s+x.d,0);
+    return t=>{t%=tot;let a=0;for(const s of seg){if(t<a+s.d){const r=(t-a)/s.d;br(s.ph,r);let x,y;
+      if(s.nav)[x,y]=PTS.navel;else{const q=s.p.getPointAtLength(s.l*(s.a+(s.b-s.a)*ease(r)));x=q.x;y=q.y;}
+      show(F,x,y,s.ph==='in'?.55+.45*ease(r):(s.fade?1-.6*ease(r):1));cue(s.t);return;}a+=s.d;}};},
+  floor(svg,cue,o,br){const draw=floorRig(svg);return t=>{const c=t%10;
+    if(c<4){draw(ease(c/4),true,'natural');br('in',c/4);cue('Breathe in 4 · the diaphragm drops, the floor softens and widens');}
+    else{draw(1-ease((c-4)/6),false,'natural');br('out',(c-4)/6);cue('Breathe out 6 · the diaphragm rises, the floor lifts by itself');}};},
+  pelvic(svg,cue,o,br){const draw=floorRig(svg);const seg=[];
     for(let r=1;r<=o.rounds;r++){const R=`Round ${r} of ${o.rounds}`;
       for(let i=1;i<=o.pulses;i++){seg.push({d:.5,v:1,t:`${R} · pulse ${i} of ${o.pulses} · lift`});seg.push({d:.5,v:0,t:`${R} · pulse ${i} of ${o.pulses} · let go`});}
       if(o.pulses)seg.push({d:5,v:0,t:`${R} · rest, breathe`,c:1});
-      for(let i=1;i<=o.holds;i++){seg.push({d:o.hold,v:1,t:`${R} · hold ${i} of ${o.holds} · lift and hold`,c:1});seg.push({d:o.rel,v:0,t:`${R} · hold ${i} of ${o.holds} · release completely`,c:1});}
+      for(let i=1;i<=o.holds;i++){const H=`${R} · hold ${i} of ${o.holds}`,up=Math.min(o.hold,5),dn=Math.min(o.rel,4);
+        seg.push({d:up,v:1,br:'out',t:`${H} · breathe out, lift and hold`,c:1,g:o.hold-up});
+        if(o.hold>up)seg.push({d:o.hold-up,v:1,t:`${H} · keep holding, breathe softly`,c:1});
+        seg.push({d:dn,v:0,br:'in',t:`${H} · breathe in, let it drop completely`,c:1,g:o.rel-dn});
+        if(o.rel>dn)seg.push({d:o.rel-dn,v:0,t:`${H} · stay soft, breathe`,c:1});}
       seg.push({d:8,v:0,t:r<o.rounds?`${R} done · breathe, soften everything`:'All rounds done · breathe and soften',c:1});}
     const tot=seg.reduce((s,x)=>s+x.d,0);
-    return t=>{t%=tot;let a=0;for(let k=0;k<seg.length;k++){const s=seg[k];if(t<a+s.d){const prev=k?seg[k-1].v:0;const r=Math.min(1,(t-a)/Math.min(s.d,.45));draw(prev+(s.v-prev)*ease(r),s.v>prev,'draw');cue(s.t+(s.c?` · ${Math.ceil(a+s.d-t)}`:''));return;}a+=s.d;}};},
-  breaths(svg,cue,o){const g=orbSvg(svg,{});el('text',{x:150,y:290,class:'pt-label','text-anchor':'middle'},svg).textContent='navel';
+    return t=>{const T=t;t%=tot;let a=0;for(let k=0;k<seg.length;k++){const s=seg[k];if(t<a+s.d){const prev=k?seg[k-1].v:0;const r=Math.min(1,(t-a)/Math.min(s.d,.45));draw(prev+(s.v-prev)*ease(r),s.v>prev,'draw');
+      if(s.br)br(s.br,(t-a)/s.d);else br('natural',T);cue(s.t+(s.c?` · ${Math.ceil(a+s.d-t)+(s.g||0)}`:''));return;}a+=s.d;}};},
+  breaths(svg,cue,o,br){const g=orbSvg(svg,{});el('text',{x:150,y:290,class:'pt-label','text-anchor':'middle'},svg).textContent='navel';
     return t=>{const c=t%10,n=Math.floor(t/10);const s=c<4?ease(c/4):1-ease((c-4)/6);g.halo.setAttribute('r',40+70*s);g.core.setAttribute('r',8+6*s);
-      if(n<o.n)cue(`Breath ${n+1} of ${o.n} · ${c<4?'in, into the hands':'out, settle it behind the navel'}`);
-      else cue(o.vow?'Now the vow: I keep my fire sacred. The seed I hold becomes vision, art, laughter, and service.':'Rest here.');};},
-  navel(svg,cue){svg.setAttribute('viewBox','0 0 260 260');const f=grad(svg,'#ECC98A');
+      if(n<o.n){br(c<4?'in':'out',c<4?c/4:(c-4)/6);cue(`Breath ${n+1} of ${o.n} · ${c<4?'breathe in, gather into the hands':'breathe out, settle it behind the navel'}`);}
+      else{br('natural',t);cue(o.vow?'Now the vow: I keep my fire sacred. The seed I hold becomes vision, art, laughter, and service.':'Rest here.');}};},
+  navel(svg,cue,o,br){svg.setAttribute('viewBox','0 0 260 260');const f=grad(svg,'#ECC98A');
     el('circle',{cx:130,cy:130,r:110,fill:'#24122B',stroke:'#3D2447'},svg);
     el('text',{x:130,y:22,class:'pt-label','text-anchor':'middle'},svg).textContent='heart';
     el('text',{x:130,y:246,class:'pt-label','text-anchor':'middle'},svg).textContent='pubic bone';
     el('circle',{cx:130,cy:130,r:5,fill:'#D9AE5E'},svg);
     const tr=el('path',{fill:'none',stroke:'#D9AE5E','stroke-width':1.6,opacity:.55},svg),h=el('circle',{r:16,fill:f},svg),d=el('circle',{r:4.5,fill:'#fff3cf'},svg);
     const P=(k,dir,r)=>{const a=dir*k*2*Math.PI-Math.PI/2;return [130+r*Math.cos(a),130+r*Math.sin(a)];};
-    return t=>{const T=(t/1.1)%66;let pts=[],x,y;
+    return t=>{const T=(t/1.1)%66;let pts=[],x,y;br('natural',t);
       if(T<36){[x,y]=P(T,1,T/36*92+4);for(let k=Math.max(0,T-2.2);k<=T;k+=.04)pts.push(P(k,1,k/36*92+4));cue(`Outward, clockwise · ${Math.floor(T)+1} of 36`);}
       else if(T<60){const u=T-36;[x,y]=P(u,-1,96-u/24*92);for(let k=Math.max(0,u-2.2);k<=u;k+=.04)pts.push(P(k,-1,96-k/24*92));cue(`Inward, counterclockwise · ${Math.floor(u)+1} of 24`);}
       else{x=130;y=130;cue('Stored · rest here and smile into it');}
@@ -1138,7 +1178,7 @@ function stepTo(i){if(i<0)return;if(S.reached)S.doneSteps.add(S.i);
   $('sessOf').textContent='of '+fmt(S.target);$('sessTimer').classList.remove('done');$('sessNext').classList.remove('ready');
   $('sessNext').textContent=i===S.keys.length-1?'Finish ▸':'Next ▸';$('sessPause').textContent='Pause';$('sessBack').disabled=i===0;
   const stage=$('sessStage');stage.innerHTML='';const svg=el('svg',{role:'img','aria-label':st.title},stage);
-  const cueEl=$('sessCue');S.step=ANIM[st.kind](svg,txt=>{if(cueEl.textContent!==txt)cueEl.textContent=txt;},st.o||{});$('sess').scrollTop=0;}
+  const cueEl=$('sessCue');S.step=ANIM[st.kind](svg,txt=>{if(cueEl.textContent!==txt)cueEl.textContent=txt;},st.o||{},breathGuide(stage));$('sess').scrollTop=0;}
 function togglePause(){S.running=!S.running;$('sessPause').textContent=S.running?'Pause':'Resume';}
 function tick(now){const dt=Math.max(0,Math.min(.1,(now-S.last)/1000));S.last=now;
   if(S.on&&S.step){if(S.running){S.at+=dt;if(!S.reached){S.el+=dt;if(S.el>=S.target){S.el=S.target;S.reached=true;bell();$('sessTimer').classList.add('done');$('sessNext').classList.add('ready');}}}
