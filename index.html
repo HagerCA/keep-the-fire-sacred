@@ -258,7 +258,7 @@
   .sess-stage{background:radial-gradient(circle at 50% 45%,#2E1838,#150A19 80%);border:1px solid var(--line);border-radius:20px;padding:12px}
   .sess-stage svg{width:100%;height:auto;max-height:68vh;display:block}
   .sess-stage{position:relative}
-  .breath{position:absolute;top:14px;left:14px;width:clamp(92px,24%,132px);text-align:center;pointer-events:none;display:none;background:rgba(21,10,25,.55);border:1px solid var(--line);border-radius:14px;padding:8px 6px 9px}
+  .breath{position:absolute;bottom:14px;left:14px;width:clamp(92px,24%,132px);text-align:center;pointer-events:none;display:none;background:rgba(21,10,25,.55);border:1px solid var(--line);border-radius:14px;padding:8px 6px 9px}
   .breath.on{display:block}
   .sess-stage .breath svg{width:100%;max-height:none}
   .breath .bw{font:600 13px/1.2 var(--display);letter-spacing:.12em;text-transform:uppercase;margin-top:2px}
@@ -267,6 +267,16 @@
   .sess-title{font-size:36px;margin:10px 0 14px}
   .sess-how{margin:0;padding-left:20px}
   .sess-how li{color:var(--soft);font-size:16.5px;margin:7px 0}
+  .sess-head{display:flex;align-items:center;gap:14px;margin:10px 0 14px}
+  .sess-head .sess-title{margin:0;flex:1}
+  .how-size{display:flex;align-items:center;gap:6px;flex:none}
+  .how-size button{width:34px;height:34px;border-radius:50%;background:transparent;border:1px solid var(--line);color:var(--gold);font:500 20px/1 var(--display);cursor:pointer;padding:0}
+  .how-size button:hover:not(:disabled){border-color:var(--gold)}
+  .how-size button:disabled{opacity:.3;cursor:default}
+  .sess-how.short li{font-size:14.5px;margin:4px 0}
+  .sess-how.gone{display:none}
+  .how-note{display:none;font:500 12px/1.3 var(--display);letter-spacing:.06em;color:var(--dim)}
+  .how-note.on{display:block}
   .sess-cue{font:600 16px/1.4 var(--display);color:var(--gold);min-height:46px;margin:18px 0 6px}
   .timer{display:flex;align-items:baseline;gap:12px;margin-top:4px}
   .timer .el{font:600 76px/1 var(--display);color:var(--ink);font-variant-numeric:tabular-nums}
@@ -548,8 +558,15 @@
       <div class="sess-stage" id="sessStage"></div>
       <div>
         <div class="sess-step" id="sessStep"></div>
-        <h2 class="sess-title" id="sessTitle"></h2>
+        <div class="sess-head">
+          <h2 class="sess-title" id="sessTitle"></h2>
+          <div class="how-size">
+            <button id="howLess" onclick="howSize(-1)" aria-label="Show less of the instructions" title="Show less">−</button>
+            <button id="howMore" onclick="howSize(1)" aria-label="Show more of the instructions" title="Show more">+</button>
+          </div>
+        </div>
         <ul class="sess-how" id="sessHow"></ul>
+        <div class="how-note" id="howNote">Instructions tucked away · tap + to bring them back</div>
         <div class="sess-cue" id="sessCue"></div>
         <div class="timer" id="sessTimer"><span class="el" id="sessEl">0:00</span><span class="of" id="sessOf"></span></div>
         <div class="tbar"><i id="sessBar"></i></div>
@@ -1174,11 +1191,19 @@ function stepTo(i){if(i<0)return;if(S.reached)S.doneSteps.add(S.i);
   $('sessLbl').textContent=`${S.L.id} · ${S.L.title} · morning set`;
   $('sessDots').innerHTML=S.keys.map((k,j)=>`<button class="${j===i?'on':''} ${S.doneSteps.has(j)?'done':''}" onclick="stepTo(${j})">${j+1} · ${LIB[k].title.split(' · ')[0]}</button>`).join('');
   $('sessStep').textContent=`Step ${i+1} of ${S.keys.length} · ${m[0]} minutes`;$('sessTitle').textContent=st.title;
-  $('sessHow').innerHTML=st.how.map(h=>`<li>${h}</li>`).join('');
+  S.key=key;renderHow();
   $('sessOf').textContent='of '+fmt(S.target);$('sessTimer').classList.remove('done');$('sessNext').classList.remove('ready');
   $('sessNext').textContent=i===S.keys.length-1?'Finish ▸':'Next ▸';$('sessPause').textContent='Pause';$('sessBack').disabled=i===0;
   const stage=$('sessStage');stage.innerHTML='';const svg=el('svg',{role:'img','aria-label':st.title},stage);
   const cueEl=$('sessCue');S.step=ANIM[st.kind](svg,txt=>{if(cueEl.textContent!==txt)cueEl.textContent=txt;},st.o||{},breathGuide(stage));$('sess').scrollTop=0;}
+/* the instructions under each practice: full (2), first sentence of each line (1), or tucked away (0). Remembered per practice, on this device only. */
+let HOW;try{HOW=JSON.parse(localStorage.getItem('sacredFireHow'))||{};}catch(e){HOW={};}
+const firstLine=h=>{const m=h.match(/^.*?[.!?](?=\s|$)/);return m?m[0]:h;};
+function renderHow(){const st=LIB[S.key],n=HOW[S.key]??2,ul=$('sessHow');
+  ul.innerHTML=st.how.map(h=>`<li>${n===1?firstLine(h):h}</li>`).join('');
+  ul.classList.toggle('short',n===1);ul.classList.toggle('gone',n===0);$('howNote').classList.toggle('on',n===0);
+  $('howLess').disabled=n===0;$('howMore').disabled=n===2;}
+function howSize(d){const n=Math.max(0,Math.min(2,(HOW[S.key]??2)+d));HOW[S.key]=n;try{localStorage.setItem('sacredFireHow',JSON.stringify(HOW));}catch(e){}renderHow();}
 function togglePause(){S.running=!S.running;$('sessPause').textContent=S.running?'Pause':'Resume';}
 function tick(now){const dt=Math.max(0,Math.min(.1,(now-S.last)/1000));S.last=now;
   if(S.on&&S.step){if(S.running){S.at+=dt;if(!S.reached){S.el+=dt;if(S.el>=S.target){S.el=S.target;S.reached=true;bell();$('sessTimer').classList.add('done');$('sessNext').classList.add('ready');}}}
